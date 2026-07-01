@@ -1,6 +1,6 @@
 # Bayesian Skill Estimation for Professional StarCraft Matches
 
-A CS 179 (Probabilistic Graphical Models) project by Dustin Pham and Eric Cao.
+A project by Dustin Pham and Eric Cao.
 
 We fit a Bradley-Terry latent skill model to historical professional StarCraft 1v1 match results and compare two inference methods — Stochastic Variational Inference (SVI) and Markov Chain Monte Carlo via the No U-Turn Sampler (NUTS) — on predictive accuracy, posterior uncertainty, and runtime.
 
@@ -23,17 +23,15 @@ $$w_{ab} \sim \text{Binomial}(n_{ab},\ \sigma(s_a - s_b))$$
 
 Both methods converge to nearly identical posterior skill estimates and player rankings. The key finding from our ablations is that **match graph connectivity matters more than inference method**: accuracy rises from 56% to 65% as the maximum opponents per player (nEdge) increases from 1 to 8, while varying the training data fraction has little effect.
 
-For MCMC, running 4 parallel chains is preferable to fewer — it improves ESS and convergence diagnostics at no additional runtime cost due to NumPyro's parallelization.
+For MCMC, running 4 parallel chains is preferable to fewer. More parallel chains improves ESS and convergence diagnostics at no additional runtime cost due to NumPyro's parallelization.
 
 See [`report.pdf`](report.pdf) for full results and figures.
 
 ## Setup
 
 ```bash
-pip install torch pyro-ppl numpyro jax
+pip install torch pyro-ppl numpyro jax matplotlib ipykernel
 ```
-
-Place `train.csv` and `valid.csv` in a `data/` directory, then open `main.ipynb`.
 
 ## Repository Structure
 
